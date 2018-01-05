@@ -1,0 +1,17 @@
+## Edge numbers and database versions
+The edge numbers assigned to the reference tree by pplacer during each new build of the database are NOT comparable.  This means that while say, edge 1234 is one genome in one version of the database it will be something completely different in the next build.  For terminal nodes this isn’t really a problem, because paprica tells you the taxonomy of these nodes in edge_data.csv.  The classification features of pplacer and guppy will provide an estimate of the taxonomy for internal nodes, but I recommend that you check these before reporting the results.  Use a tree viewer and the provided `paprica_ref_tree_quick_parse.py` to sort out the internal nodes of interest.
+If you’re updating paprica a lot to make use of new features or newer versions of the database, you can keep your output files and databases straight by paying attention to the database build date provided in the database and sample info files.
+
+## Read QC
+Paprica assumes that you’ve gone through some standard QC measures with your reads.  I suggest trimming the reads and getting rid of chimeras, chloroplasts, mitochondria, and errant eukaryotic reads.  I like Seqmagick and Mothur for these tasks, but there are other ways.  Make sure that the reads you feed into paprica have NOT been dereplicated.  
+
+## Picking a cutoff
+Paprica determines whether or not to assign a pathway to an internal node based on the proportion of terminal daughter nodes that have that pathway.  By default if >= 50 % have it (i.e. cutoff = 0.50), it is assigned.  This is a totally arbitrary (but probably reasonable) value, you should pick a value that you think works for your objectives.  Obviously setting the cutoff to 1 would be most conservative.  You can change this parameter in paprica-tally_pathways with the -cutoff flag.
+ 
+## Phylogenetic placement
+A major requirement for pplacer to work correctly is 1) a good reference tree and 2) a high quality alignment.  In general the combination of Infernal plus RAxML produces a well-supported tree.  There are problem areas, however.  In initial testing the genus _Bdellevibrio_, for example, was collecting reads known to be _Deltaproteobacteria_.  This could be a result of compositional bias or something else.  Spot check the placements from your library by taking a few reads (using the `make_edge_fasta.py` utility) and blasting them or classifying them in RDP.  If they approximate your placement you’re good to go!  Please let me know if you identify any troublesome taxa that don’t seem to place to the right location.
+
+## Tree topology
+ It is well known that the topology of the bacterial 16S rRNA gene tree, constructed with standard substitution models, is not absolutely correct.  In fact there can be large topological errors, with the placement of the _Rickettsiales_ clade a common example.  By necessity paprica reflects these errors and propagates them through the metabolic inference.  I am confident in most sections of the tree, particularly in the relative locations of shallowly rooted clades, but you have been warned.
+
+One final word on trees… as of writing the bacterial tree consisted of ~3,275 16S rRNA genes, the archaeal tree 187, and the eukaryote tree 355.  These values reflect the unique 16S/18S rRNA genes that remained after the alignment of representative genes from all completed genomes.  Unfortunately it is not possible for paprica to distinguish between two strains with identical 16S rRNA genes.
