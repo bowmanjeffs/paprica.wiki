@@ -1,10 +1,9 @@
 # paprica - PAthway PRediction by phylogenetIC plAcement (formerly Genome Finder)
 Please contact jsbowman@ucsd.edu with any questions.
 
-## Changes from v0.3
-Version 0.4.0 is a major upgrade from v0.3.1.  The major changes are summarized below.
-* The domain Eukarya has been added.  In place of completed genomes the domain Eukarya relies on the transcriptomes produced by the MMETSP.  Thus this domain is limited to a very small subset of marine microbial eukaryotes.  As for the domain Archaea, consider this domain experimental and use with caution.
-* Taxonomic information (according to the NCBI taxonomy) is now included with terminal and internal nodes.  More details can be found in the Wiki.
+## Recent changes
+* Added an additional (first) step to paprica-run.sh that uses cmscan to select reads from input fasta file that
+belong to the specified domain.  This is necessary because the modern universal primers are getting very nearly so, and broadly amplify across the Bacteria and Archaea.  As a result cmalign will try to force archaeal reads to fit the bacterial covariance model and vice-versa.  This step is "blind" to the user, but experienced users will notice some extra output files (namely, input fasta split into bacteria, archaea, and eukarya) and some extra run time which may be mitigated by more efficient alignment.
 
 ## Caveat and Request
 Paprica started as the analysis workflow for a paper I was writing.  As it grew in complexity it became clear that it should be spun off as an independent pipeline.  Version 0.11 reflects this origin.  Version 0.20 was my first attempt at making paprica user friendly.   Versions 0.3 and 0.4 are continued evolutions adding additional features.  I’m really excited to keep improving the method and scripts.  If you try to use paprica and run into difficulty please don’t give up!  Create an issue on Github and I’ll do my best to fix it.  Similarly, if you have a suggestion to improve paprica either create an issue or shoot me an email.
