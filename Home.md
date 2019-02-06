@@ -2,6 +2,7 @@
 Please contact jsbowman@ucsd.edu with any questions.
 
 ## Recent changes
+* epa-ng is now used in place of pplacer.  This was a long time in coming!  pplacer is still a required dependency, however, because Guppy is used to parse the jplace file.  Additionally, the final analysis files have been improved, and taxonomic lineage information is now included in *edge_data.csv.
 * Input fasta files are now made non-redundant by default.  Unique reads for each edge are tracked through the pipeline.  Previously this was optional, it is now mandatory.  For best results input fasta should be denoised with dada2 (preferred) or deblur.
 * Added an additional (first) step to paprica-run.sh that uses cmscan to select reads from input fasta file that
 belong to the specified domain.  This is necessary because the modern universal primers are getting very nearly so, and broadly amplify across the Bacteria and Archaea.  As a result cmalign will try to force archaeal reads to fit the bacterial covariance model and vice-versa.  This step is "blind" to the user, but experienced users will notice some extra output files (namely, input fasta split into bacteria, archaea, and eukarya) and some extra run time which may be mitigated by more efficient alignment.
