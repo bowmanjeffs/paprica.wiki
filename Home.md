@@ -2,10 +2,9 @@
 Please contact jsbowman@ucsd.edu with any questions.
 
 ## Recent changes
-* epa-ng is now used in place of pplacer.  This was a long time in coming!  pplacer is still a required dependency, however, because Guppy is used to parse the jplace file.  Additionally, the final analysis files have been improved, and taxonomic lineage information is now included in *edge_data.csv.
-* Input fasta files are now made non-redundant by default.  Unique reads for each edge are tracked through the pipeline.  Previously this was optional, it is now mandatory.  For best results input fasta should be denoised with dada2 (preferred) or deblur.
-* Added an additional (first) step to paprica-run.sh that uses cmscan to select reads from input fasta file that
-belong to the specified domain.  This is necessary because the modern universal primers are getting very nearly so, and broadly amplify across the Bacteria and Archaea.  As a result cmalign will try to force archaeal reads to fit the bacterial covariance model and vice-versa.  This step is "blind" to the user, but experienced users will notice some extra output files (namely, input fasta split into bacteria, archaea, and eukarya) and some extra run time which may be mitigated by more efficient alignment.
+* epa-ng and gappa are now used in place of pplacer and guppy.
+* paprica now uses a two-step approach for phylogenetic placement for bacteria and eukaryotes (but not for archaea).  Reads are placed first to a master tree comprised of representatives for each phylum or division.  Reads are then placed to each subtree, and the metabolic inference is determined from the placement of reads on the subtree.
+* The bacterial and archaeal phylogenetic trees are now based on concatenated alignments of the 16S rRNA and 23S rRNA genes.
 
 ## Caveat and Request
 Paprica started as the analysis workflow for a paper I was writing.  As it grew in complexity it became clear that it should be spun off as an independent pipeline.  Version 0.11 reflects this origin.  Version 0.20 was my first attempt at making paprica user friendly.   Versions 0.3 and 0.4 are continued evolutions adding additional features.  I’m really excited to keep improving the method and scripts.  If you try to use paprica and run into difficulty please don’t give up!  Create an issue on Github and I’ll do my best to fix it.  Similarly, if you have a suggestion to improve paprica either create an issue or shoot me an email.
